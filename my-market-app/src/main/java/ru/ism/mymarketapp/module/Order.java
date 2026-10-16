@@ -7,7 +7,7 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 /**
- * Сущность заказа.
+ * Заказ пользователя, сохраняемый в таблице {@code my_shop.orders}.
  */
 @Table(schema = "my_shop", name = "orders")
 @NoArgsConstructor
@@ -18,6 +18,11 @@ public class Order {
     @Column(value = "user_id")
     private long userId;
 
+    /**
+     * Создаёт заказ для указанного пользователя.
+     *
+     * @param userId идентификатор владельца заказа
+     */
     public Order(long userId) {
         this.userId = userId;
     }

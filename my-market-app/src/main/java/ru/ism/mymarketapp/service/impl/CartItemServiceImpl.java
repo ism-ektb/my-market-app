@@ -18,6 +18,10 @@ import ru.ism.mymarketapp.service.CartItemService;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Реализация операций добавления, изменения и удаления товаров в корзине
+ * аутентифицированного пользователя.
+ */
 @Service
 public class CartItemServiceImpl implements CartItemService {
 
@@ -37,15 +41,12 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     /**
-     * Изменение количества товара в корзине.
-     * Загружаем товар из корзины с номером itemId.
-     * Если товара с таким номером нет. То создаем его в корзине с количеством 0.
-     * Вызываем функцию, которая изменяет количество товара в корзине и либо сохнаняет измененное значение,
-     * либо удаляет из корзины товар с нулевым количеством
+     * Изменяет количество выбранного товара: при отсутствии позиции создаёт её,
+     * затем выполняет действие и сохраняет либо удаляет позицию.
      *
-     * @param itemId
-     * @param action
-     * @return
+     * @param itemId идентификатор товара
+     * @param action действие над количеством товара
+     * @return сигнал завершения операции
      */
     @Override
     @Transactional
@@ -62,10 +63,10 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     /**
-     * Увеличение количества товара в корзине. С последующим сохранением
+     * Увеличивает количество товара на единицу и сохраняет позицию.
      *
-     * @param iwq
-     * @return
+     * @param iwq изменяемая позиция
+     * @return сигнал завершения сохранения
      */
     private Mono<Void> handlePlus(ItemWithQuantity iwq) {
         iwq.setQuantity(iwq.getQuantity() + 1);
@@ -73,10 +74,10 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     /**
-     * Уменьшение товара в корзине с последующим сохранением или каскадным удалением
+     * Уменьшает количество товара; позиция с количеством не более единицы удаляется.
      *
-     * @param iwq
-     * @return
+     * @param iwq изменяемая позиция
+     * @return сигнал завершения сохранения или удаления
      */
     private Mono<Void> handleMinus(ItemWithQuantity iwq) {
         if (iwq.getQuantity() > 1) {
@@ -88,10 +89,10 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     /**
-     * Метод запускает каскадное удаление товара из корзины
+     * Удаляет позицию товара из корзины.
      *
-     * @param iwq
-     * @return
+     * @param iwq удаляемая позиция
+     * @return сигнал завершения удаления
      */
     private Mono<Void> handleDelete(ItemWithQuantity iwq) {
         return itemWithQuantityRepo.deleteById(iwq.getId());

@@ -6,8 +6,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
 /**
- * Единица корзины и заказа. Состоит из сущности товара и его количества в заказе или корзине
- * Сущность используется как для формирования корзины, так и заказа
+ * Позиция корзины или заказа: ссылка на товар и количество его единиц.
  */
 @Data
 @NoArgsConstructor
@@ -18,12 +17,25 @@ public class ItemWithQuantity {
     private long item_id;
     private int quantity;
 
+    /**
+     * Создаёт позицию с заданным идентификатором.
+     *
+     * @param id идентификатор позиции
+     * @param item_id идентификатор товара
+     * @param quantity количество товара
+     */
     public ItemWithQuantity(long id, long item_id, int quantity) {
         this.id = id;
         this.item_id = item_id;
         this.quantity = quantity;
     }
 
+    /**
+     * Создаёт новую позицию без предварительно заданного идентификатора.
+     *
+     * @param item_id идентификатор товара
+     * @param quantity количество товара
+     */
     public ItemWithQuantity(long item_id, int quantity) {
         this.item_id = item_id;
         this.quantity = quantity;

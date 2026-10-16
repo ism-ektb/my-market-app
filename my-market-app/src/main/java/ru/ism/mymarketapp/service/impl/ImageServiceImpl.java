@@ -12,6 +12,7 @@ import ru.ism.mymarketapp.service.ImageService;
 
 import java.util.Base64;
 
+/** Реализация хранения изображений товаров и выдачи изображения-заглушки. */
 @Service
 @RequiredArgsConstructor
 public class ImageServiceImpl implements ImageService {
@@ -23,6 +24,9 @@ public class ImageServiceImpl implements ImageService {
 
     @Transactional
     @Override
+    /**
+     * {@inheritDoc}
+     */
     public Mono<Void> savePhoto(long item_id, FilePart filePart) {
         return DataBufferUtils.join(filePart.content())
                 .flatMap(dataBuffer -> {
@@ -43,6 +47,9 @@ public class ImageServiceImpl implements ImageService {
     }
 
     @Override
+    /**
+     * {@inheritDoc}
+     */
     public Mono<Image> getPhoto(Long item_id) {
         Image def = new Image();
         def.setItemId(item_id);

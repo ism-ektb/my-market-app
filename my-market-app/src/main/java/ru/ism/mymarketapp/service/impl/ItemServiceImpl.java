@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/** Реализация операций каталога, включая поиск, сортировку и пагинацию. */
 @Service
 @RequiredArgsConstructor
 public class ItemServiceImpl implements ItemService {
@@ -41,10 +42,10 @@ public class ItemServiceImpl implements ItemService {
     private final ItemWithQuantityRepo itemWithQuantityRepo;
 
     /**
-     * Получить товар из БД по ID проверив есть ли он в корзине
+     * {@inheritDoc}
      *
-     * @param
-     * @return
+     * @param id идентификатор товара
+     * @return товар с количеством в корзине
      */
     @Override
     public Mono<ItemOutDto> getItem(long id) {
@@ -60,11 +61,11 @@ public class ItemServiceImpl implements ItemService {
     }
 
     /**
-     * Поиск товаров по ключевому слову с пагинацией. Если слово пустое выводятся все значения.
-     * Для отображения в Thymeleaf шаблоне список товаров делится на подсписки из трех позиций.
-     * Если в последнем элементе этого списка меньше трех позиций в него добавляются "заглушки" c id = -1
+     * Ищет товары по строке, сортировке и параметрам пагинации, затем формирует
+     * группы по три элемента для отображения; неполная последняя группа дополняется заглушками.
      *
-     * @return
+     * @param query параметры поиска, сортировки и пагинации
+     * @return сгруппированный список найденных товаров
      */
 
     public Mono<List<List<ItemOutDto>>> searchItems(Map<String, String> query) {
@@ -113,9 +114,11 @@ public class ItemServiceImpl implements ItemService {
     }
 
     /**
-     * Сохранение информации о позиции
+     * {@inheritDoc}
      *
-     * @param itemInDto
+     * @param itemInDto данные создаваемого товара
+     * @return идентификатор сохранённого товара
+     * @throws IOException если обработка данных товара завершилась ошибкой ввода-вывода
      */
     @Override
     @Transactional
@@ -124,10 +127,10 @@ public class ItemServiceImpl implements ItemService {
     }
 
     /**
-     * Запрос пагинации
+     * {@inheritDoc}
      *
-     * @param query
-     * @return
+     * @param query параметры поиска, сортировки и пагинации
+     * @return сведения о текущей странице
      */
     @Override
     public Mono<Paging> getPage(Map<String, String> query) {

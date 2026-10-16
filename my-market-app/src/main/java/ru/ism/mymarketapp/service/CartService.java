@@ -4,20 +4,19 @@ import reactor.core.publisher.Mono;
 import ru.ism.mymarketapp.module.dto.out.CartFullOutDto;
 import ru.ism.mymarketapp.module.dto.out.CartOutDto;
 
+/** Предоставляет сведения о корзине текущего пользователя. */
 public interface CartService {
     /**
-     * Получить список товаров в корзине
+     * Возвращает товары корзины и их общую стоимость.
      *
-     * @return
+     * @return корзина с перечнем позиций и итоговой суммой
      */
     Mono<CartOutDto> getItemInCart();
 
     /**
-     * Получение списка товаров в корзине, общей суммы покупки,
-     * идентификатора доступности платежного сервиса и
-     * идентификатора достаточности средств для покупки     *
+     * Возвращает корзину, итоговую сумму и результаты проверки готовности к оплате.
      *
-     * @return
+     * @return корзина с общей суммой, достаточностью средств и доступностью платёжного сервиса
      */
     Mono<CartFullOutDto> getItemInCartFull();
 }

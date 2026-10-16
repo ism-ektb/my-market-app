@@ -6,9 +6,9 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 /**
- * Сущность объединяет номер заказа и сущность включающую товар и его количество
- * Поля orderId и item_with_quantity_id являются двойным первичным ключом.
- * Поля itemId введено для быстрого получения списка товаров в заказе.
+ * Связывает заказ с позицией товара и его количеством.
+ * Идентификаторы заказа и позиции образуют составной ключ; идентификатор товара
+ * хранится для быстрого получения списка товаров заказа.
  */
 @Data
 @Table(schema = "my_shop", name = "order_item_with_quantity")

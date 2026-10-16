@@ -19,6 +19,7 @@ import ru.ism.mymarketapp.repository.ItemRepository;
 import ru.ism.mymarketapp.repository.ItemWithQuantityRepo;
 import ru.ism.mymarketapp.service.CartService;
 
+/** Собирает корзину пользователя и проверяет доступность её оплаты. */
 @Component
 @RequiredArgsConstructor
 public class CartServiceImpl implements CartService {
@@ -33,10 +34,9 @@ public class CartServiceImpl implements CartService {
     private String url;
 
     /**
-     * Получаем список товаров в корзине, добавляем количество каждой позиции
-     * рассчитываем сумму за все товары
+     * {@inheritDoc}
      *
-     * @return
+     * @return корзина с перечнем товаров и общей суммой
      */
     @Override
     public Mono<CartOutDto> getItemInCart() {
@@ -44,11 +44,9 @@ public class CartServiceImpl implements CartService {
     }
 
     /**
-     * Получение списка товаров в корзине, общей суммы покупки,
-     * идентификатора доступности платежного сервиса и
-     * идентификатора достаточности средств для покупки
+     * {@inheritDoc}
      *
-     * @return
+     * @return корзина с суммой и результатами проверок оплаты
      */
     @Override
     public Mono<CartFullOutDto> getItemInCartFull() {

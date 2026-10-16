@@ -7,6 +7,9 @@ import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serializable;
 
+/**
+ * Товар интернет-магазина, сохраняемый в таблице {@code my_shop.items}.
+ */
 @Table(name = "items", schema = "my_shop")
 @NoArgsConstructor
 @Data

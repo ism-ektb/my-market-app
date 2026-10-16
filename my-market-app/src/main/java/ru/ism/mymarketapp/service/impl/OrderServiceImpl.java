@@ -23,6 +23,7 @@ import ru.ism.mymarketapp.service.OrderService;
 
 import java.util.Comparator;
 
+/** Реализация получения заказов и оформления покупки через платёжный сервис. */
 @Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
@@ -39,9 +40,9 @@ public class OrderServiceImpl implements OrderService {
     private String url;
 
     /**
-     * Получение списка заказов
+     * {@inheritDoc}
      *
-     * @return
+     * @return поток заказов текущего пользователя
      */
     @Override
     public Flux<OrderOutDto> getOrders() {
@@ -59,10 +60,10 @@ public class OrderServiceImpl implements OrderService {
     }
 
     /**
-     * Получение заказа по id
+     * {@inheritDoc}
      *
-     * @param orderId
-     * @return
+     * @param orderId идентификатор заказа
+     * @return сведения о заказе
      */
     @Override
     public Mono<OrderOutDto> getOrder(long orderId) {
@@ -80,14 +81,9 @@ public class OrderServiceImpl implements OrderService {
     }
 
     /**
-     * Создание нового заказа из содержимого корзины.
-     * Загружаем содержимое корзины из БД. Списываем средства для оплаты.
-     * Создаем пустой заказ. Сохраняем номер заказа в переменную.
-     * Перебираем содержимое корзины. Создаём новые сущности содержимого заказа на основе содержимого корзины.
-     * Удаляем содержимое корзины.
-     * Возвращаем номер заказа
+     * {@inheritDoc}
      *
-     * @return
+     * @return идентификатор созданного заказа
      */
     @Override
     @Transactional
@@ -139,4 +135,3 @@ public class OrderServiceImpl implements OrderService {
                 .bodyToMono(Void.class);
     }
 }
-
