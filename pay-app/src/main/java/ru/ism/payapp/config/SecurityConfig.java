@@ -17,6 +17,8 @@ public class SecurityConfig {
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
         http
                 .authorizeExchange(exchanges -> exchanges
+                        .pathMatchers("/swagger-ui.html", "/swagger-ui/**").permitAll()
+                        .pathMatchers("/v3/api-docs/**", "/actuator/**").permitAll()
                         .anyExchange().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
@@ -29,7 +31,7 @@ public class SecurityConfig {
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
         var converter = new JwtGrantedAuthoritiesConverter();
         converter.setAuthorityPrefix("");
-        converter.setAuthoritiesClaimName("resource_access.backend-service.roles");
+        converter.setAuthoritiesClaimName("scope");
         return new JwtAuthenticationConverter() {{
             setJwtGrantedAuthoritiesConverter(converter);
         }};

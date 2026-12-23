@@ -1,0 +1,33 @@
+apiVersion: v2
+name: market-chart
+description: Umbrella chart for Customer and Order microservices
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: postgresql
+    version: "18.7.8" # Using a specific known stable version from Bitnami history
+    repository: "https://charts.bitnami.com/bitnami"
+    alias: market-db # Alias to distinguish this instance
+    condition: market-db.enabled
+  - name: redis
+    version: 28.3.20
+    repository: https://charts.bitnami.com/bitnami
+    alias: market-redis
+    condition: market-redis.enabled
+  - name: market-app
+    version: 0.1.0
+    repository: "file://./charts/market-app"
+    alias: market-app
+    condition: market-app.enabled
+  - name: pay-app
+    version: 0.1.0
+    repository: "file://./charts/pay-app"
+    alias: pay-app
+    condition: pay-app.enabled
+  - name: server-app
+    version: 0.1.0
+    repository: "file://./charts/server-app"
+    alias: server-app
+    condition: server-app.enabled

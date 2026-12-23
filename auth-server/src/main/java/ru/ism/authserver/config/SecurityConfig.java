@@ -1,0 +1,30 @@
+package ru.ism.authserver.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Order(1)
+    public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .oauth2AuthorizationServer(authorizationServer ->
+                        authorizationServer
+                                // Здесь можно настроить OIDC, registeredClientRepository и т.д.
+                                .oidc(Customizer.withDefaults())
+                )
+                .authorizeHttpRequests(authorize -> authorize
+                        // Эндпоинты авторизации должны быть аутентифицированы
+                        .anyRequest().authenticated()
+                );
+        return http.build();
+    }
+
+}

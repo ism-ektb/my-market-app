@@ -12,9 +12,10 @@ import org.springframework.security.core.userdetails.ReactiveUserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+import org.springframework.security.web.server.authentication.RedirectServerAuthenticationFailureHandler;
+import org.springframework.security.web.server.authentication.ServerAuthenticationFailureHandler;
 import org.springframework.security.web.server.authentication.logout.RedirectServerLogoutSuccessHandler;
 import org.springframework.security.web.server.authentication.logout.ServerLogoutSuccessHandler;
-import org.springframework.security.web.server.authentication.logout.WebSessionServerLogoutHandler;
 import org.springframework.security.web.server.csrf.*;
 import ru.ism.mymarketapp.repository.UserRepository;
 import ru.ism.mymarketapp.service.impl.UserServiceImpl;
@@ -42,13 +43,6 @@ public class SecurityConfig {
     }
 
     @Bean
-    public ServerLogoutSuccessHandler logoutSuccessHandler() {
-        RedirectServerLogoutSuccessHandler handler = new RedirectServerLogoutSuccessHandler();
-        handler.setLogoutSuccessUrl(URI.create("/"));
-        return handler;
-    }
-
-    @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http,
                                                          ReactiveAuthenticationManager authenticationManager) {
 
@@ -61,19 +55,18 @@ public class SecurityConfig {
                         .csrfTokenRepository(new CookieServerCsrfTokenRepository())
                         .csrfTokenRequestHandler(xorHandler))
                 .authorizeExchange(exchanges -> exchanges
-                        .pathMatchers("/registration").permitAll()
+                        .pathMatchers("/registration", "/login").permitAll()
                         .pathMatchers("/items/**", "", "/", "/logout/**").permitAll()
                         .pathMatchers("/image/**").permitAll()
                         .pathMatchers("/form").hasRole("ADMIN")
                         .pathMatchers("/orders/**").hasRole("USER")
                         .anyExchange().hasRole("USER"))
-                .formLogin(Customizer.withDefaults())
+                .formLogin(formLogin -> formLogin.loginPage("/login")
+                        .authenticationFailureHandler(new RedirectServerAuthenticationFailureHandler("/login?error=")))
                 .anonymous(Customizer.withDefaults())
-                .logout(logout -> logout
-                        .logoutUrl("/logout")
-                        .logoutHandler(new WebSessionServerLogoutHandler())
-                        .logoutSuccessHandler(logoutSuccessHandler()))
-                .oauth2Client(Customizer.withDefaults())
+                .logout(l -> l.logoutSuccessHandler(new RedirectServerLogoutSuccessHandler() {{
+                    setLogoutSuccessUrl(URI.create("/login?logout="));
+                }}))
                 .build();
     }
 }

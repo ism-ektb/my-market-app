@@ -1,19 +1,69 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Форма</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body { min-height: 100vh; margin: 0; background: radial-gradient(circle at 15% 20%, rgba(255,255,255,.18), transparent 28%), linear-gradient(135deg,#1f8f67 0%,#17634a 55%,#123e32 100%); font-family: system-ui,-apple-system,"Segoe UI",sans-serif; }
+        .registration-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+        .registration-card { width: 100%; max-width: 440px; overflow: hidden; border: 0; border-radius: 24px; background: rgba(255,255,255,.96); box-shadow: 0 24px 60px rgba(7,55,40,.28); }
+        .card-accent { height: 7px; background: linear-gradient(90deg,#ffc107,#ffda69); }
+        .registration-card .card-body { padding: 40px; }
+        .brand-icon { width: 54px; height: 54px; display: inline-grid; place-items: center; margin-bottom: 18px; border-radius: 16px; background: #198754; color: #fff; box-shadow: 0 10px 24px rgba(25,135,84,.24); }
+        .registration-card h1 { margin: 0 0 8px; color: #17382c; font-size: 28px; font-weight: 750; letter-spacing: -.02em; }
+        .subtitle { margin-bottom: 28px; color: #6b7f76; }
+        .form-label { color: #34483f; font-size: .875rem; font-weight: 650; }
+        .form-control { min-height: 52px; border: 1px solid #dce6e1; border-radius: 12px; background: #fbfdfc; transition: .15s ease; }
+        .form-control:focus { border-color: #198754; background: #fff; box-shadow: 0 0 0 .25rem rgba(25,135,84,.12); }
+        .input-group-text { border: 1px solid #dce6e1; border-right: 0; border-radius: 12px 0 0 12px; background: #f4f8f6; color: #198754; }
+        .input-group .form-control { border-left: 0; border-radius: 0 12px 12px 0; }
+        .register-button { min-height: 52px; border: 0; border-radius: 12px; background: #198754; font-weight: 700; box-shadow: 0 10px 22px rgba(25,135,84,.22); transition: .15s ease; }
+        .register-button:hover { background: #157347; transform: translateY(-1px); box-shadow: 0 13px 26px rgba(25,135,84,.28); }
+        .login-link { color: #5d7569; text-align: center; font-size: .9rem; }
+        .login-link a { color: #198754; font-weight: 700; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+        @media (max-width: 480px) { .registration-page { padding: 16px; } .registration-card .card-body { padding: 28px 22px; } }
+    </style>
 </head>
 <body>
+<main class="registration-page">
+    <section class="card registration-card" aria-labelledby="registration-title">
+        <div class="card-accent"></div>
+        <div class="card-body">
+            <div class="brand-icon" aria-hidden="true"><i class="bi bi-person-plus-fill fs-4"></i></div>
+            <h1 id="registration-title">Создать аккаунт</h1>
+            <p class="subtitle">Введите данные для регистрации</p>
+            <p class="subtitle">Проект демонстрационный. Не вводите реальные данные</p>
 
-Для регистрации введите свои данные.
-<form action="/registration" th:object="${user}" method="post">
-    email: <input type="text" th:field="*{email}"><br>
-    password: <input type="text"  th:field="*{password}"><br>
-    <button type="submit">Зарегистрироваться</button>
-    <input type="hidden"
-           th:name="${_csrf.parameterName}"
-           th:value="${_csrf.token}"/>
-</form>
+            <div class="alert alert-danger py-2" role="alert" th:if="${registrationError}" th:text="${registrationError}"></div>
+
+            <form action="/registration" th:object="${user}" method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input id="email" class="form-control" type="email" th:field="*{email}" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Пароль</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input id="password" class="form-control" type="password" th:field="*{password}" placeholder="Введите пароль" autocomplete="new-password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn register-button w-100 text-white">Зарегистрироваться</button>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            </form>
+
+            <div class="login-link mt-4">Уже есть аккаунт? <a href="/login">Войти</a></div>
+        </div>
+    </section>
+</main>
 </body>
 </html>

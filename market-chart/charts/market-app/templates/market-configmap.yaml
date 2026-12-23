@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: market-configmap  # Имя ConfigMap будет комбинироваться с именем релиза
+data:
+  DATABASE_URL: {{ tpl .Values.database.url . | quote}}
+  DATABASE_USERNAME: {{ .Values.database.username | quote}}
+  SPRING_R2DBC_PASSWORD: {{ .Values.database.password | quote }}
+  SERVER.HOST: {{ tpl .Values.service_url.server_url . | quote}}
+  PAY_SERVICE.HOST: {{ tpl .Values.service_url.pay_url . | quote}}
+  CACHE.HOST: {{ tpl .Values.service_url.cache_url . | quote}}

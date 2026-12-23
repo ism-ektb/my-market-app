@@ -1,0 +1,81 @@
+global:
+  appSecrets:
+    name: bank-app-secrets
+    keys:
+      databasePassword: database-password
+
+
+market-db:
+  enabled: true
+  # Override values from the official postgresql chart
+  auth:
+    database: market1
+    username: user1
+    existingSecret: bank-app-secrets
+    secretKeys:
+      adminPasswordKey: database-password
+      userPasswordKey: database-password
+
+market-redis:
+  enabled: true
+  architecture: standalone
+  auth:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
+market-app:
+  enabled: true
+  image:
+    repository: shop-market-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.1"
+  database:
+    url: r2dbc:postgresql://{{ .Release.Name }}-market-db:5432/market1
+    username: user1
+    password: test
+
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+    pay_url: http://{{ .Release.Name }}-pay-app:8081
+    cache_url: "{{ .Release.Name }}-market-redis-master"
+  envFrom:
+    - configMapRef:
+        name: market-configmap
+  service:
+    type: LoadBalancer
+    port: 8085
+
+
+pay-app:
+  enabled: true
+
+  image:
+    repository: shop-pay-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  database:
+    url: r2dbc:postgresql://{{ .Release.Name }}-market-db:5432/market1
+    username: user1
+    password: test
+
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+  envFrom:
+    - configMapRef:
+        name: pay-configmap
+  service:
+    port: 8081
+
+
+server-app:
+  enabled: true
+  image:
+    repository: shop-server-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.1"
+
+  service:
+    type: LoadBalancer
+    port: 9000
