@@ -6,7 +6,7 @@ target "market" {
 
   context = "./my-market-app"
   dockerfile = "Dockerfile"
-  tags = ["ghcr.io/ism-ektb/shop-market-app:0.0.2"]
+  tags = ["ghcr.io/ism-ektb/shop-market-app:0.0.3"]
 }
 
 target "server" {
