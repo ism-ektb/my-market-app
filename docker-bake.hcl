@@ -6,13 +6,14 @@ target "market" {
 
   context = "./my-market-app"
   dockerfile = "Dockerfile"
-  tags = ["ghcr.io/ism-ektb/shop-market-app:0.0.1"]
+  tags = ["ghcr.io/ism-ektb/shop-market-app:0.0.2"]
 }
 
 target "server" {
+
   context = "./auth-server"
   dockerfile = "Dockerfile"
-  tags = ["ghcr.io/ism-ektb/shop-server-app:0.0.1"]
+  tags = ["ghcr.io/ism-ektb/shop-server-app:0.0.2"]
 }
 
 target "pay" {

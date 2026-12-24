@@ -9,7 +9,7 @@ spring:
           market-app:
             registration:
               client-id: "market-app"
-              client-secret: "{noop}secret"
+              client-secret: "${CLIENT_SECRET:{noop}secret}"
               client-authentication-methods:
                 - "client_secret_basic"
               authorization-grant-types:

@@ -5,5 +5,4 @@ metadata:
 data:
   DATABASE_URL: {{ tpl .Values.database.url . | quote}}
   DATABASE_USERNAME: {{ .Values.database.username | quote}}
-  SPRING_R2DBC_PASSWORD: {{ .Values.database.password | quote }}
   SERVER.HOST: {{ tpl .Values.service_url.server_url . | quote}}
