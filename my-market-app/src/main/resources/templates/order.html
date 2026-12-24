@@ -27,7 +27,12 @@
             </div>
             <div class="float-end">
                 <span th:text="'Пользователь ' + ${username}"> </span>
-                <a href="/logout" th:if="${username != null}"> Выйти из аккаунта </a>
+                <form action="/logout" method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+                    <button type="submit" th:if="${username != 'anonymousUser'}" class="btn btn-link p-0">Выйти</button>
+                </form>
             </div>
         </div>
     </div>
