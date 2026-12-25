@@ -5,7 +5,7 @@ market-db:
   auth:
     database: market1
     username: user1
-    existingSecret: bank-app-secrets
+    existingSecret: market-app-secrets
     secretKeys:
       adminPasswordKey: database-password
       userPasswordKey: database-password
@@ -22,9 +22,9 @@ market-redis:
 market-app:
   enabled: true
   image:
-    repository: shop-market-app
+    repository: ghcr.io/ism-ektb/shop-market-app
     pullPolicy: IfNotPresent
-    tag: "0.0.2"
+    tag: "0.0.6"
   database:
     url: r2dbc:postgresql://{{ .Release.Name }}-market-db:5432/market1
     username: user1
@@ -33,6 +33,9 @@ market-app:
     server_url: http://{{ .Release.Name }}-server-app:9000
     pay_url: http://{{ .Release.Name }}-pay-app:8081
     cache_url: "{{ .Release.Name }}-market-redis-master"
+
+  context:
+    path: "/market"
   envFrom:
     - configMapRef:
         name: market-configmap
@@ -40,15 +43,14 @@ market-app:
     - name: SPRING_R2DBC_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: bank-app-secrets
+          name: market-app-secrets
           key: database-password
     - name: CLIENT_SECRET
       valueFrom:
         secretKeyRef:
-          name: bank-app-secrets
+          name: market-app-secrets
           key: client-secret
   service:
-    type: LoadBalancer
     port: 8085
 
 
@@ -56,7 +58,7 @@ pay-app:
   enabled: true
 
   image:
-    repository: shop-pay-app
+    repository: ghcr.io/ism-ektb/shop-pay-app
     pullPolicy: IfNotPresent
     tag: "0.0.2"
   database:
@@ -72,7 +74,7 @@ pay-app:
     - name: SPRING_R2DBC_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: bank-app-secrets
+          name: market-app-secrets
           key: database-password
   service:
     port: 8081
@@ -81,17 +83,16 @@ pay-app:
 server-app:
   enabled: true
   image:
-    repository: shop-server-app
+    repository: ghcr.io/ism-ektb/shop-server-app
     pullPolicy: IfNotPresent
     tag: "0.0.2"
 
   service:
-    type: LoadBalancer
     port: 9000
 
   env:
     - name: CLIENT_SECRET
       valueFrom:
         secretKeyRef:
-          name: bank-app-secrets
+          name: market-app-secrets
           key: client-secret-noop

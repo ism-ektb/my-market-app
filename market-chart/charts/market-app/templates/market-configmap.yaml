@@ -8,3 +8,4 @@ data:
   SERVER.HOST: {{ tpl .Values.service_url.server_url . | quote}}
   PAY_SERVICE.HOST: {{ tpl .Values.service_url.pay_url . | quote}}
   CACHE.HOST: {{ tpl .Values.service_url.cache_url . | quote}}
+  CONTEXT_PATH: {{ .Values.context.path | quote}}

@@ -21,13 +21,13 @@
                 <h2>
                     <span class="badge text-bg-success">Витрина магазина</span>
                 </h2>
-                <a href="/orders" class="btn btn-secondary ms-auto bi bi-file-earmark-text"> Заказы</a>
-                <a href="/cart/items" class="btn btn-secondary bi bi-cart4"> Корзина</a>
-                <a href="/items" class="btn btn-secondary bi bi-arrow-left-square"> Главная</a>
+                <a href="/market/orders" class="btn btn-secondary ms-auto bi bi-file-earmark-text"> Заказы</a>
+                <a href="/market/cart/items" class="btn btn-secondary bi bi-cart4"> Корзина</a>
+                <a href="/market/items" class="btn btn-secondary bi bi-arrow-left-square"> Главная</a>
             </div>
             <div class="float-end">
                 <span th:text="'Пользователь ' + ${username}"> </span>
-                <form action="/logout" method="post">
+                <form action="/market/logout" method="post">
                     <input type="hidden"
                            th:name="${_csrf.parameterName}"
                            th:value="${_csrf.token}">

@@ -3,7 +3,6 @@ package ru.ism.mymarketapp.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.server.*;
-import org.springframework.web.server.adapter.ForwardedHeaderTransformer;
 import ru.ism.mymarketapp.handler.CartHandler;
 import ru.ism.mymarketapp.handler.ItemHandler;
 import ru.ism.mymarketapp.handler.OrderHandler;
@@ -28,9 +27,4 @@ public class ItemsRouter {
                         .GET("/{id}", orderHandler::getOrderById))
                 .build();
     }
-    @Bean
-    public ForwardedHeaderTransformer forwardedHeaderTransformer() {
-        return new ForwardedHeaderTransformer();
-    }
-
 }

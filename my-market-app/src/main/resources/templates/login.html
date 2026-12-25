@@ -44,7 +44,7 @@
                 Вы вышли из аккаунта.
             </div>
 
-            <form action="/login" method="post">
+            <form action="/market/login" method="post">
                 <div class="mb-3">
                     <label for="username" class="form-label">Email</label>
                     <div class="input-group">
@@ -65,7 +65,7 @@
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             </form>
 
-            <div class="register-link mt-4">Ещё нет аккаунта? <a href="/registration">Зарегистрироваться</a></div>
+            <div class="register-link mt-4">Ещё нет аккаунта? <a href="/market/registration">Зарегистрироваться</a></div>
         </div>
     </section>
 </main>
