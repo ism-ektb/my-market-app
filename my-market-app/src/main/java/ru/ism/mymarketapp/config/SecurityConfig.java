@@ -58,6 +58,7 @@ public class SecurityConfig {
                         .pathMatchers("/registration", "/login").permitAll()
                         .pathMatchers("/items/**", "", "/", "/logout/**").permitAll()
                         .pathMatchers("/image/**").permitAll()
+                        .pathMatchers("/actuator/**").permitAll()
                         .pathMatchers("/form").hasRole("ADMIN")
                         .pathMatchers("/orders/**").hasRole("USER")
                         .anyExchange().hasRole("USER"))
